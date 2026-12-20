@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cosmic Palettes — Shahd Elgendy</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;background:#05070f;color:#fff}
+.top{position:sticky;top:0;z-index:20;background:rgba(5,7,15,.88);backdrop-filter:blur(10px);padding:14px 18px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;border-bottom:1px solid rgba(255,255,255,.14)}
+.top strong{font-family:Fraunces,Georgia,serif;font-weight:500;font-size:19px;margin-right:6px}
+.top a{color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:7px 14px;font-size:14px}
+.hero{position:relative;min-height:94vh;display:flex;align-items:center;overflow:hidden;padding:72px 24px;background:var(--bg);color:var(--text)}
+.wrap{position:relative;z-index:3;max-width:1080px;margin:0 auto;width:100%}
+.nebula{position:absolute;width:125vmax;height:125vmax;left:50%;top:-62vmax;transform:translateX(-50%);border-radius:50%;filter:blur(34px);opacity:.75;background:radial-gradient(circle at 30% 38%,var(--a),transparent 42%),radial-gradient(circle at 70% 30%,var(--b),transparent 40%),radial-gradient(circle at 55% 64%,var(--a),transparent 55%);animation:drift 34s ease-in-out infinite alternate}
+.stars{position:absolute;inset:0;background-image:radial-gradient(1.5px 1.5px at 12% 22%,#fff,transparent),radial-gradient(1px 1px at 32% 68%,#fff,transparent),radial-gradient(2px 2px at 54% 16%,#fff,transparent),radial-gradient(1px 1px at 72% 44%,#fff,transparent),radial-gradient(1.5px 1.5px at 86% 78%,#fff,transparent),radial-gradient(1px 1px at 92% 28%,#fff,transparent),radial-gradient(1px 1px at 44% 86%,#fff,transparent),radial-gradient(2px 2px at 66% 90%,var(--b),transparent),radial-gradient(1.5px 1.5px at 22% 48%,var(--a),transparent),radial-gradient(1px 1px at 80% 60%,#fff,transparent);background-size:640px 640px;animation:twinkle 3.6s ease-in-out infinite alternate}
+.orbit{position:absolute;left:50%;top:-16vmin;border:1px solid color-mix(in srgb,var(--b) 45%,transparent);border-radius:50%;transform:translateX(-50%) rotate(-14deg)}
+.o1{width:92vmin;height:92vmin;animation:spin 80s linear infinite}.o2{width:130vmin;height:130vmin;top:-34vmin;border-color:color-mix(in srgb,var(--a) 40%,transparent);animation:spinR 125s linear infinite}.o3{width:62vmin;height:62vmin;top:-4vmin;border-style:dashed;animation:spin 58s linear infinite}
+.orbit i{position:absolute;top:6%;left:50%;width:8px;height:8px;border-radius:50%;background:var(--b);box-shadow:0 0 16px 4px var(--b)}
+.o2 i{background:var(--a);box-shadow:0 0 16px 4px var(--a)}
+@keyframes spin{from{transform:translateX(-50%) rotate(-14deg)}to{transform:translateX(-50%) rotate(346deg)}}
+@keyframes spinR{from{transform:translateX(-50%) rotate(10deg)}to{transform:translateX(-50%) rotate(-350deg)}}
+@keyframes drift{from{transform:translateX(-55%) rotate(0) scale(1)}to{transform:translateX(-45%) rotate(16deg) scale(1.09)}}
+@keyframes twinkle{from{opacity:.45}to{opacity:1}}
+.label{display:inline-block;border:1px solid color-mix(in srgb,var(--b) 65%,transparent);border-radius:999px;padding:8px 16px;font-size:15px;margin-bottom:30px;background:rgba(0,0,0,.22)}
+.role{letter-spacing:.28em;text-transform:uppercase;font-size:12px;color:var(--b);margin:0 0 16px}
+h1{font-family:Fraunces,Georgia,serif;font-weight:500;font-size:clamp(54px,11vw,118px);line-height:1.02;margin:0 0 22px}
+h1 em{font-style:italic;background:linear-gradient(100deg,var(--a),var(--b),var(--a));background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 6s ease-in-out infinite}
+@keyframes flow{0%,100%{background-position:0 50%}50%{background-position:100% 50%}}
+p{max-width:560px;font-size:18px;line-height:1.65;opacity:.86}
+.links{display:flex;gap:28px;flex-wrap:wrap;margin-top:30px}.links span{border-bottom:1px solid var(--b);padding-bottom:3px}
+.sw{display:flex;gap:12px;flex-wrap:wrap;margin-top:44px;font-size:12px}.sw span{text-align:center;opacity:.9}.sw i{display:block;width:58px;height:38px;border:1px solid rgba(255,255,255,.35);margin-bottom:5px}
+.p1{--bg:#070b1f;--a:#7c3aed;--b:#06b6d4;--text:#ffffff}
+.p2{--bg:#160a24;--a:#8b5cf6;--b:#ec4899;--text:#fff5f8}
+.p3{--bg:#04151d;--a:#0f766e;--b:#2dd4bf;--text:#f0fff9}
+.p4{--bg:#1c0a1e;--a:#db2777;--b:#f59e0b;--text:#fff8ec}
+.p5{--bg:#031826;--a:#0ea5a4;--b:#a3e635;--text:#f2fbff}.note{padding:28px 24px;text-align:center;background:#05070f;font-size:16px;line-height:1.7}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head><body>
+<div class="top"><strong>Choose a cosmic palette</strong><a href="#p1">1 Midnight</a><a href="#p2">2 Violet Rose</a><a href="#p3">3 Emerald</a><a href="#p4">4 Sunset</a><a href="#p5">5 Aurora Ice</a></div>
+<section class="hero p1" id="p1"><div class="nebula"></div><div class="stars"></div><div class="orbit o1"><i></i></div><div class="orbit o2"><i></i></div><div class="orbit o3"></div><div class="wrap"><span class="label">1 · Midnight Nebula — كحلي فضائي وبنفسجي وسماوي</span><p class="role">React.js &amp; Node.js Developer</p><h1>Shahd<br><em>Elgendy</em></h1><p>I build React interfaces and Node.js backends — from workshop management systems to dashboards and e-commerce.</p><div class="links"><span>View selected work</span><span>LinkedIn ↗</span><span>CV ↗</span></div><div class="sw"><span><i style="background:#070b1f"></i>#070b1f</span><span><i style="background:#7c3aed"></i>#7c3aed</span><span><i style="background:#06b6d4"></i>#06b6d4</span><span><i style="background:#ffffff"></i>white</span></div></div></section>
+<section class="hero p2" id="p2"><div class="nebula"></div><div class="stars"></div><div class="orbit o1"><i></i></div><div class="orbit o2"><i></i></div><div class="orbit o3"></div><div class="wrap"><span class="label">2 · Violet Rose Galaxy — بنفسجي ووردي مجري</span><p class="role">React.js &amp; Node.js Developer</p><h1>Shahd<br><em>Elgendy</em></h1><p>I build React interfaces and Node.js backends — from workshop management systems to dashboards and e-commerce.</p><div class="links"><span>View selected work</span><span>LinkedIn ↗</span><span>CV ↗</span></div><div class="sw"><span><i style="background:#160a24"></i>#160a24</span><span><i style="background:#8b5cf6"></i>#8b5cf6</span><span><i style="background:#ec4899"></i>#ec4899</span><span><i style="background:#fff5f8"></i>rose white</span></div></div></section>
+<section class="hero p3" id="p3"><div class="nebula"></div><div class="stars"></div><div class="orbit o1"><i></i></div><div class="orbit o2"><i></i></div><div class="orbit o3"></div><div class="wrap"><span class="label">3 · Emerald Cosmos — زمردي وفيروزي كوني</span><p class="role">React.js &amp; Node.js Developer</p><h1>Shahd<br><em>Elgendy</em></h1><p>I build React interfaces and Node.js backends — from workshop management systems to dashboards and e-commerce.</p><div class="links"><span>View selected work</span><span>LinkedIn ↗</span><span>CV ↗</span></div><div class="sw"><span><i style="background:#04151d"></i>#04151d</span><span><i style="background:#0f766e"></i>#0f766e</span><span><i style="background:#2dd4bf"></i>#2dd4bf</span><span><i style="background:#f0fff9"></i>mint white</span></div></div></section>
+<section class="hero p4" id="p4"><div class="nebula"></div><div class="stars"></div><div class="orbit o1"><i></i></div><div class="orbit o2"><i></i></div><div class="orbit o3"></div><div class="wrap"><span class="label">4 · Sunset Nebula — وردي وكهرماني غروب سديمي</span><p class="role">React.js &amp; Node.js Developer</p><h1>Shahd<br><em>Elgendy</em></h1><p>I build React interfaces and Node.js backends — from workshop management systems to dashboards and e-commerce.</p><div class="links"><span>View selected work</span><span>LinkedIn ↗</span><span>CV ↗</span></div><div class="sw"><span><i style="background:#1c0a1e"></i>#1c0a1e</span><span><i style="background:#db2777"></i>#db2777</span><span><i style="background:#f59e0b"></i>#f59e0b</span><span><i style="background:#fff8ec"></i>warm white</span></div></div></section>
+<section class="hero p5" id="p5"><div class="nebula"></div><div class="stars"></div><div class="orbit o1"><i></i></div><div class="orbit o2"><i></i></div><div class="orbit o3"></div><div class="wrap"><span class="label">5 · Aurora Ice — شفق قطبي أزرق وفيروزي وأخضر ليموني</span><p class="role">React.js &amp; Node.js Developer</p><h1>Shahd<br><em>Elgendy</em></h1><p>I build React interfaces and Node.js backends — from workshop management systems to dashboards and e-commerce.</p><div class="links"><span>View selected work</span><span>LinkedIn ↗</span><span>CV ↗</span></div><div class="sw"><span><i style="background:#031826"></i>#031826</span><span><i style="background:#0ea5a4"></i>#0ea5a4</span><span><i style="background:#a3e635"></i>#a3e635</span><span><i style="background:#f2fbff"></i>ice white</span></div></div></section> <div class="note">Temporary preview only — the main portfolio palette has not changed.<br>اختاري رقم اللون اللي يعجبك (من 1 إلى 5) وقوليه لي.</div>
+</body></html>
