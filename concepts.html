@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hero Concepts — Shahd Elgendy</title><meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;background:#05070d;color:#fff}
+.top{position:sticky;top:0;z-index:30;background:rgba(5,7,13,.88);backdrop-filter:blur(10px);padding:14px 18px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;border-bottom:1px solid rgba(255,255,255,.14)}
+.top strong{font-family:Fraunces,Georgia,serif;font-weight:500;font-size:19px;margin-right:6px}
+.top a{color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:7px 14px;font-size:14px}
+.concept{position:relative;min-height:100svh;display:flex;align-items:center;overflow:hidden;padding:80px 24px}
+.wrap{position:relative;z-index:3;max-width:1080px;margin:0 auto;width:100%}
+.label{display:inline-block;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:8px 16px;font-size:15px;margin-bottom:28px;background:rgba(0,0,0,.25);backdrop-filter:blur(6px)}
+.role{letter-spacing:.28em;text-transform:uppercase;font-size:12px;margin:0 0 16px;opacity:.85}
+h1{font-family:Fraunces,Georgia,serif;font-weight:500;font-size:clamp(54px,11vw,118px);line-height:1.02;margin:0 0 22px}
+p{max-width:560px;font-size:18px;line-height:1.65;opacity:.88}
+.links{display:flex;gap:28px;flex-wrap:wrap;margin-top:30px}.links span{border-bottom:1px solid currentColor;padding-bottom:3px}
+canvas.bg{position:absolute;inset:0;width:100%;height:100%}
+/* 1 Living Constellation Code */
+#c1{background:radial-gradient(900px 560px at 80% 0%,rgba(56,189,248,.16),transparent 60%),radial-gradient(800px 520px at 10% 100%,rgba(167,139,250,.16),transparent 60%),#060913}
+#c1 h1 em{font-style:italic;color:#67e8f9}#c1 .role{color:#a5b4fc}
+.code{font-family:ui-monospace,Menlo,monospace;font-size:13px;color:#67e8f9;opacity:.75;margin-top:36px}
+/* 2 Liquid Aurora Ribbons */
+#c2{background:#1d0b2e;color:#fff7fb}
+.ribbon{position:absolute;left:-25%;width:150%;height:44vh;border-radius:50%;filter:blur(46px);opacity:.72;mix-blend-mode:screen}
+.r1{top:-8vh;background:linear-gradient(90deg,#6d28d9,#ec4899,#fb7185);animation:ribbon1 16s ease-in-out infinite alternate}
+.r2{top:34vh;background:linear-gradient(90deg,#fb7185,#f59e0b,#ec4899);opacity:.5;animation:ribbon2 21s ease-in-out infinite alternate}
+.r3{bottom:-16vh;background:linear-gradient(90deg,#4c1d95,#8b5cf6,#f472b6);animation:ribbon1 26s ease-in-out infinite alternate-reverse}
+@keyframes ribbon1{from{transform:rotate(-7deg) translateY(0) scaleY(1);border-radius:42% 58% 55% 45%/60% 45% 55% 40%}to{transform:rotate(5deg) translateY(9vh) scaleY(1.35);border-radius:58% 42% 40% 60%/45% 60% 40% 55%}}
+@keyframes ribbon2{from{transform:rotate(6deg) translateY(4vh) scaleY(1.25)}to{transform:rotate(-8deg) translateY(-6vh) scaleY(.85)}}
+#c2 h1 em{font-style:italic;background:linear-gradient(92deg,#f9a8d4,#fb7185,#fcd34d);-webkit-background-clip:text;background-clip:text;color:transparent}
+#c2 .role{color:#f9a8d4}
+/* 3 Magnetic Particle Name */
+#c3{background:#050505;color:#fff;text-align:center;justify-content:center}
+#c3 .wrap{display:flex;flex-direction:column;align-items:center}
+#particles{width:min(1100px,96vw);height:min(52vh,460px);display:block;touch-action:none}
+#c3 .role{color:#c8ff3d}#c3 p{margin-inline:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.note{padding:30px 24px;text-align:center;font-size:16px;line-height:1.8;background:#05070d}
+@media(prefers-reduced-motion:reduce){.ribbon{animation:none}}
+</style></head><body>
+<div class="top"><strong>Choose a concept</strong><a href="#c1">1 Constellation</a><a href="#c2">2 Aurora Ribbons</a><a href="#c3">3 Particle Name</a></div>
+<section class="concept" id="c1"><canvas class="bg" id="constellation" aria-hidden="true"></canvas><div class="wrap"><span class="label">1 · Living Constellation Code — كوكبة حية من النقاط والخطوط تتفاعل مع الماوس واللمس</span><p class="role">React.js &amp; Node.js Developer</p><h1>Shahd<br><em>Elgendy</em></h1><p>I build React interfaces and Node.js backends — move your mouse or finger and watch the constellation connect.</p><div class="links"><span>View selected work</span><span>LinkedIn ↗</span><span>Download CV ↓</span></div><div class="code">const shahd = { react: true, node: true, motion: 'alive' };</div></div></section>
+<section class="concept" id="c2"><div class="ribbon r1"></div><div class="ribbon r2"></div><div class="ribbon r3"></div><div class="wrap"><span class="label">2 · Liquid Aurora Ribbons — شرائط سائلة ملونة تتحرك وتنساب باستمرار</span><p class="role">React.js &amp; Node.js Developer</p><h1>Shahd<br><em>Elgendy</em></h1><p>I build React interfaces and Node.js backends — flowing color, soft light, and an editorial hero that never sits still.</p><div class="links"><span>View selected work</span><span>LinkedIn ↗</span><span>Download CV ↓</span></div></div></section>
+<section class="concept" id="c3"><div class="wrap"><span class="label">3 · Magnetic Particle Name — الاسم مصنوع من جزيئات تتشتت وتتجمع مع حركتك</span><p class="role">React.js &amp; Node.js Developer</p><h1 class="sr">Shahd Elgendy</h1><canvas id="particles" aria-label="Shahd Elgendy written in particles"></canvas><p>Move your mouse or finger through the name — the particles scatter, then magnetically reassemble.</p><div class="links"><span>View selected work</span><span>LinkedIn ↗</span><span>Download CV ↓</span></div></div></section>
+<div class="note">Temporary concepts only — the main portfolio has not changed.<br>اختاري رقم الفكرة اللي تعجبك (1 أو 2 أو 3) وقوليه لي.</div>
+<script>
+var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* 1 Constellation */
+(function(){var cv=document.getElementById('constellation'),ctx=cv.getContext('2d'),W,H,nodes=[],pointer={x:-999,y:-999};
+function size(){var r=cv.parentElement.getBoundingClientRect();W=cv.width=r.width;H=cv.height=r.height;var n=Math.min(110,Math.floor(W*H/15000));nodes=Array.from({length:n},function(){return{x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,r:Math.random()*1.8+.7,c:Math.random()<.3?'167,139,250':'103,232,249'}})}
+size();addEventListener('resize',size);
+cv.parentElement.addEventListener('pointermove',function(e){var r=cv.getBoundingClientRect();pointer.x=e.clientX-r.left;pointer.y=e.clientY-r.top});
+cv.parentElement.addEventListener('pointerleave',function(){pointer.x=-999});
+function draw(){ctx.clearRect(0,0,W,H);nodes.forEach(function(a){if(!reduced){a.x+=a.vx;a.y+=a.vy;if(a.x<0||a.x>W)a.vx*=-1;if(a.y<0||a.y>H)a.vy*=-1;var dx=pointer.x-a.x,dy=pointer.y-a.y,d=Math.hypot(dx,dy);if(d<170&&d>1){a.x+=dx/d*.55;a.y+=dy/d*.55}}});
+for(var i=0;i<nodes.length;i++)for(var j=i+1;j<nodes.length;j++){var a=nodes[i],b=nodes[j],d=Math.hypot(a.x-b.x,a.y-b.y);if(d<128){ctx.strokeStyle='rgba(125,211,252,'+((1-d/128)*.34)+')';ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke()}}
+nodes.forEach(function(a){var d=Math.hypot(pointer.x-a.x,pointer.y-a.y);if(d<190){ctx.strokeStyle='rgba(167,139,250,'+((1-d/190)*.65)+')';ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(pointer.x,pointer.y);ctx.stroke()}ctx.beginPath();ctx.arc(a.x,a.y,a.r,0,7);ctx.fillStyle='rgba('+a.c+',.95)';ctx.shadowColor='rgba('+a.c+',.9)';ctx.shadowBlur=9;ctx.fill();ctx.shadowBlur=0});
+if(!reduced&&!document.hidden)requestAnimationFrame(draw)}
+requestAnimationFrame(draw);document.addEventListener('visibilitychange',function(){if(!document.hidden&&!reduced)requestAnimationFrame(draw)});})();
+/* 3 Particle name */
+(function(){var cv=document.getElementById('particles'),ctx=cv.getContext('2d'),parts=[],pointer={x:-999,y:-999};
+function build(){var r=cv.getBoundingClientRect();cv.width=r.width;cv.height=r.height;var off=document.createElement('canvas');off.width=cv.width;off.height=cv.height;var o=off.getContext('2d');var fs=Math.min(cv.width/4.4,cv.height/2.6);o.font='600 '+fs+'px Fraunces, Georgia, serif';o.textAlign='center';o.fillStyle='#fff';o.fillText('Shahd',cv.width/2,cv.height/2-fs*.12);o.fillText('Elgendy',cv.width/2,cv.height/2+fs*.92);var data=o.getImageData(0,0,cv.width,cv.height).data,step=cv.width<560?5:4;parts=[];for(var y=0;y<cv.height;y+=step)for(var x=0;x<cv.width;x+=step){if(data[(y*cv.width+x)*4+3]>128)parts.push({hx:x,hy:y,x:Math.random()*cv.width,y:Math.random()*cv.height,vx:0,vy:0,a:Math.random()<.14})}}
+build();addEventListener('resize',build);
+cv.addEventListener('pointermove',function(e){var r=cv.getBoundingClientRect();pointer.x=e.clientX-r.left;pointer.y=e.clientY-r.top});
+cv.addEventListener('pointerleave',function(){pointer.x=-999});
+function draw(){ctx.clearRect(0,0,cv.width,cv.height);parts.forEach(function(p){var dx=p.x-pointer.x,dy=p.y-pointer.y,d=Math.hypot(dx,dy);if(d<92&&d>1){var f=(92-d)/92*3.4;p.vx+=dx/d*f;p.vy+=dy/d*f}p.vx+=(p.hx-p.x)*.045;p.vy+=(p.hy-p.y)*.045;p.vx*=.86;p.vy*=.86;p.x+=p.vx;p.y+=p.vy;ctx.beginPath();ctx.arc(p.x,p.y,p.a?2:1.55,0,7);ctx.fillStyle=p.a?'#c8ff3d':'#ffffff';ctx.fill()});if(!reduced&&!document.hidden)requestAnimationFrame(draw)}
+if(reduced){parts.forEach(function(p){p.x=p.hx;p.y=p.hy});draw()}else requestAnimationFrame(draw);
+document.addEventListener('visibilitychange',function(){if(!document.hidden&&!reduced)requestAnimationFrame(draw)});})();
+</script></body></html>
