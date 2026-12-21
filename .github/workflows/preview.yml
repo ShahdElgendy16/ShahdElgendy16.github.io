@@ -1,0 +1,33 @@
+name: Generate preview images
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - index.html
+      - cv.html
+      - .github/workflows/preview.yml
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Screenshot portfolio and CV
+        run: |
+          google-chrome --headless=new --no-sandbox --disable-gpu --hide-scrollbars --virtual-time-budget=8000 --window-size=1200,627 --screenshot=og-image.png "file://$PWD/index.html"
+          google-chrome --headless=new --no-sandbox --disable-gpu --hide-scrollbars --virtual-time-budget=8000 --window-size=900,1273 --screenshot=cv-preview.png "file://$PWD/cv.html"
+      - name: Commit previews if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add og-image.png cv-preview.png
+          if git diff --cached --quiet; then
+            echo "Previews unchanged"
+          else
+            git commit -m "Regenerate preview images"
+            git push
+          fi
