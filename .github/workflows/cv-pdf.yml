@@ -1,0 +1,70 @@
+name: Regenerate CV PDF from cv.html
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - cv.html
+      - .github/workflows/cv-pdf.yml
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Playwright and PyMuPDF
+        run: |
+          pip install playwright pymupdf
+          python -m playwright install --with-deps chromium
+      - name: Render CV PDF and verify ATS text order and links
+        run: |
+          python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          import pathlib, fitz
+          root = pathlib.Path.cwd()
+          with sync_playwright() as p:
+              browser = p.chromium.launch()
+              page = browser.new_page()
+              page.goto((root / 'cv.html').as_uri())
+              page.wait_for_timeout(500)
+              page.pdf(path='Shahd-Elgendy-CV.pdf', format='A4', print_background=True, prefer_css_page_size=True)
+              browser.close()
+          doc = fitz.open('Shahd-Elgendy-CV.pdf')
+          text = "\n".join(page.get_text() for page in doc)
+          links = [link.get('uri') for page in doc for link in page.get_links() if link.get('uri')]
+          print('PAGES:', len(doc))
+          print('LINKS:', len(links))
+          for uri in links:
+              print('LINK:', uri)
+          print('--- EXTRACTED TEXT ---')
+          print(text)
+          print('--- END EXTRACTED TEXT ---')
+          assert len(doc) == 2, 'CV PDF must be exactly 2 pages'
+          sections = ['PROFILE', 'EXPERIENCE', 'EDUCATION & TRAINING', 'PROJECTS', 'TECHNICAL SKILLS', 'CERTIFICATES', 'SOFT SKILLS']
+          positions = [text.upper().find(s) for s in sections]
+          assert all(pos >= 0 for pos in positions), positions
+          assert positions == sorted(positions), positions
+          assert 'in progress' in text
+          assert 'Full Stack Web Development using PHP (126 hours)' in text
+          assert any('linkedin.com/in/shahd-elgendy' in uri for uri in links)
+          assert any('github.com/ShahdElgendy16' in uri for uri in links)
+          assert len(links) >= 12
+          print('ATS CHECKS PASSED')
+          PY
+      - name: Commit PDF if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Shahd-Elgendy-CV.pdf
+          if git diff --cached --quiet; then
+            echo "CV PDF unchanged"
+          else
+            git commit -m "Regenerate CV PDF from cv.html"
+            git push
+          fi
