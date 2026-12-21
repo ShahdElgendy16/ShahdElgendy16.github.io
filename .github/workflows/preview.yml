@@ -35,7 +35,7 @@ jobs:
               page.goto((root / 'index.html').as_uri())
               page.wait_for_timeout(4000)
               page.screenshot(path='og-image.png')
-              page2 = browser.new_page(viewport={'width': 900, 'height': 1273}, reduced_motion='reduce')
+              page2 = browser.new_page(viewport={'width': 1200, 'height': 627}, reduced_motion='reduce')
               page2.goto((root / 'cv.html').as_uri())
               page2.wait_for_timeout(1000)
               page2.screenshot(path='cv-preview.png')
