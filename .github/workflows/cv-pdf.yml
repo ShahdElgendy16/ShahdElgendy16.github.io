@@ -46,10 +46,13 @@ jobs:
           print(text)
           print('--- END EXTRACTED TEXT ---')
           assert len(doc) == 2, 'CV PDF must be exactly 2 pages'
+          upper = text.upper()
           sections = ['PROFILE', 'EXPERIENCE', 'EDUCATION & TRAINING', 'PROJECTS', 'TECHNICAL SKILLS', 'CERTIFICATES', 'SOFT SKILLS']
-          positions = [text.upper().find(s) for s in sections]
+          positions = [upper.find('\n' + s + '\n') for s in sections]
           assert all(pos >= 0 for pos in positions), positions
           assert positions == sorted(positions), positions
+          assert 0 <= text.find('Shahd Elgendy') < text.find('linkedin.com/in/shahd-elgendy') < positions[0]
+          assert text.find('Frontend Developer Intern') < text.find('Dec 2026')
           assert 'in progress' in text
           assert 'Full Stack Web Development using PHP (126 hours)' in text
           assert any('linkedin.com/in/shahd-elgendy' in uri for uri in links)
