@@ -5,7 +5,7 @@ on:
   push:
     paths:
       - index.html
-      - cv.html
+      - Shahd-Elgendy-CV.pdf
       - .github/workflows/preview.yml
 
 permissions:
@@ -19,11 +19,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Install Playwright
+      - name: Install Playwright and PyMuPDF
         run: |
-          pip install playwright
+          pip install playwright pymupdf
           python -m playwright install --with-deps chromium
-      - name: Screenshot portfolio and CV
+      - name: Screenshot portfolio and render CV PDF preview
         run: |
           python - <<'PY'
           from playwright.sync_api import sync_playwright
@@ -35,11 +35,15 @@ jobs:
               page.goto((root / 'index.html').as_uri())
               page.wait_for_timeout(4000)
               page.screenshot(path='og-image.png')
-              page2 = browser.new_page(viewport={'width': 1200, 'height': 627}, reduced_motion='reduce')
-              page2.goto((root / 'cv.html').as_uri())
-              page2.wait_for_timeout(1000)
-              page2.screenshot(path='cv-preview.png')
               browser.close()
+          import fitz
+          doc = fitz.open('Shahd-Elgendy-CV.pdf')
+          page = doc[0]
+          rect = page.rect
+          clip = fitz.Rect(rect.x0, rect.y0, rect.x1, rect.y0 + rect.width * 627 / 1200)
+          zoom = 1200 / rect.width
+          pix = page.get_pixmap(matrix=fitz.Matrix(zoom, zoom), clip=clip)
+          pix.save('cv-preview.png')
           PY
       - name: Commit previews if changed
         run: |
@@ -49,6 +53,6 @@ jobs:
           if git diff --cached --quiet; then
             echo "Previews unchanged"
           else
-            git commit -m "Regenerate preview images"
+            git commit -m "Regenerate preview images from CV PDF"
             git push
           fi
