@@ -26,17 +26,17 @@ h1{font-family:Georgia,'Times New Roman',serif;font-size:29pt;line-height:1;marg
 .contact{margin:9px 0 2px;font-size:9.4pt}
 .contact .row{display:flex;gap:24px;margin:2.5px 0}
 .contact .row span{flex:1}
-h2{font-family:Georgia,'Times New Roman',serif;font-size:13pt;letter-spacing:2.6px;text-transform:uppercase;border-bottom:1px solid #9a958c;padding-bottom:3px;margin:12px 0 6px;break-after:avoid}
-h3{font-size:10pt;margin:7px 0 2px;break-after:avoid}
+h2{font-family:Georgia,'Times New Roman',serif;font-size:13pt;letter-spacing:1px;text-transform:uppercase;border-bottom:1px solid #9a958c;padding-bottom:3px;margin:12px 0 6px;break-after:avoid}
+h3{font-size:10pt;margin:7px 0 2px;break-after:avoid}h3.row{display:flex;justify-content:space-between;align-items:baseline;gap:18px}
 h3 .org{font-weight:normal;color:#333}
-.date{float:right;font-weight:normal;color:#333;font-size:9.4pt}
+.date{white-space:nowrap;font-weight:normal;color:#333;font-size:9.4pt}
 ul{margin:2px 0 5px;padding-left:17px}
 li{margin:1.5px 0}
 p{margin:3px 0}
 .tech{margin:1px 0 2px;color:#333}
 .skill{margin:2.5px 0}
 @media print{body{padding:0;max-width:none}.download{display:none}}
-@media(max-width:640px){body{padding:22px 18px}.head{display:block}.role{text-align:left;margin-top:6px}.contact .row{display:block}.contact .row span{display:block;margin:2px 0}.date{float:none;display:block}}
+@media(max-width:640px){body{padding:22px 18px}.head{display:block}.role{text-align:left;margin-top:6px}.contact .row{display:block}.contact .row span{display:block;margin:2px 0}.date{font-size:8.5pt}}
 </style>
 </head>
 <body>
@@ -54,14 +54,14 @@ p{margin:3px 0}
 <p>Computer Science senior at Tanta University and Frontend Developer Intern at CodeAlpha. I build responsive React.js interfaces and am expanding into Node.js backend development, with live projects including a workshop management system, a clinic appointment API, and an e-commerce storefront.</p>
 
 <h2>Experience</h2>
-<h3>Frontend Developer Intern <span class="org">— CodeAlpha</span><span class="date">Dec 2026 – Jan 2027</span></h3>
+<h3 class="row"><span>Frontend Developer Intern <span class="org">— CodeAlpha</span></span><span class="date">Dec 2026 – Jan 2027</span></h3>
 <ul>
 <li>Building responsive frontend interfaces with React, HTML, CSS and JavaScript, translating designs into reusable, maintainable components.</li>
 <li>Working with component-based architecture, state management and styling systems including Bootstrap and Material UI.</li>
 <li>Connecting user interfaces to backend APIs and handling loading, empty and error states for a reliable user experience.</li>
 <li>Collaborating through Git and GitHub with structured commits and code review practices.</li>
 </ul>
-<h3>Backend Contributor <span class="org">— Argos, Graduation Project, Tanta University</span><span class="date">2026 – 2027</span></h3>
+<h3 class="row"><span>Backend Contributor <span class="org">— Argos, Graduation Project, Tanta University</span></span><span class="date">2026 – 2027</span></h3>
 <ul>
 <li>Backend contributor on Argos, a Scientific Integrity Platform and my graduation project — in progress, learning backend development as I build.</li>
 <li>Currently building the Express skeleton and API foundation (BE-10); endpoints and API contracts beyond this foundation are still in progress.</li>
@@ -69,21 +69,21 @@ p{margin:3px 0}
 </ul>
 
 <h2>Education &amp; Training</h2>
-<h3>B.Sc. Computer Science <span class="org">— Tanta University, Faculty of Computers and Information</span><span class="date">Expected 2027</span></h3>
+<h3 class="row"><span>B.Sc. Computer Science <span class="org">— Tanta University, Faculty of Computers and Information</span></span><span class="date">Expected 2027</span></h3>
 <ul><li>Relevant coursework: data structures and algorithms, object-oriented programming, database systems, software engineering, operating systems, computer networks, and web development.</li></ul>
-<h3>Web Development using React JS — 144 hours <span class="org">— Information Technology Institute (ITI)</span><span class="date">Aug – Sep 2026</span></h3>
+<h3 class="row"><span>Web Development using React JS — 144 hours <span class="org">— Information Technology Institute (ITI)</span></span><span class="date">Aug – Sep 2026</span></h3>
 <ul>
 <li>Modern JavaScript (ES6+), React components, hooks, routing and state management with Redux.</li>
 <li>Styling with CSS, Bootstrap, Material UI and Tailwind CSS; tooling with Vite and Git/GitHub.</li>
 <li>Consuming REST APIs and building a complete React project from setup to deployment.</li>
 </ul>
-<h3>Full Stack Web Development using PHP — 126 hours <span class="org">— Information Technology Institute (ITI)</span><span class="date">Jul – Aug 2025</span></h3>
+<h3 class="row"><span>Full Stack Web Development using PHP — 126 hours <span class="org">— Information Technology Institute (ITI)</span></span><span class="date">Jul – Aug 2025</span></h3>
 <ul>
 <li>PHP and Laravel development with MVC architecture, routing, controllers, Blade views and Eloquent ORM.</li>
 <li>MySQL database design and integration; authentication and role-based access control.</li>
 <li>Delivered a complete recipe management application with full CRUD operations.</li>
 </ul>
-<h3>React Frontend Web Developer <span class="org">— MCIT · Digital Egypt Pioneers Initiative (DEPI)</span><span class="date">Nov 2024 – May 2025</span></h3>
+<h3 class="row"><span>React Frontend Web Developer <span class="org">— MCIT · Digital Egypt Pioneers Initiative (DEPI)</span></span><span class="date">Nov 2024 – May 2025</span></h3>
 <ul>
 <li>Intensive frontend program covering HTML, CSS, JavaScript, React.js and modern UI development practices.</li>
 <li>Built production-style interfaces with reusable components, API integration and collaborative Git workflows.</li>
