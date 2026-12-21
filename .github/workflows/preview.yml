@@ -16,10 +16,31 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Playwright
+        run: |
+          pip install playwright
+          python -m playwright install --with-deps chromium
       - name: Screenshot portfolio and CV
         run: |
-          google-chrome --headless=new --no-sandbox --disable-gpu --hide-scrollbars --force-prefers-reduced-motion --virtual-time-budget=8000 --window-size=1200,627 --screenshot=og-image.png "file://$PWD/index.html"
-          google-chrome --headless=new --no-sandbox --disable-gpu --hide-scrollbars --force-prefers-reduced-motion --virtual-time-budget=8000 --window-size=900,1273 --screenshot=cv-preview.png "file://$PWD/cv.html"
+          python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          import pathlib
+          root = pathlib.Path.cwd()
+          with sync_playwright() as p:
+              browser = p.chromium.launch()
+              page = browser.new_page(viewport={'width': 1200, 'height': 627}, reduced_motion='reduce')
+              page.goto((root / 'index.html').as_uri())
+              page.wait_for_timeout(4000)
+              page.screenshot(path='og-image.png')
+              page2 = browser.new_page(viewport={'width': 900, 'height': 1273}, reduced_motion='reduce')
+              page2.goto((root / 'cv.html').as_uri())
+              page2.wait_for_timeout(1000)
+              page2.screenshot(path='cv-preview.png')
+              browser.close()
+          PY
       - name: Commit previews if changed
         run: |
           git config user.name "github-actions[bot]"
